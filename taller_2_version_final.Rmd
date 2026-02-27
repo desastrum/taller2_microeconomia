@@ -1,0 +1,1013 @@
+---
+title: "Taller #2 - La empresa y los mercados"
+author: "Flor Sánchez & Alejandro Jiménez Salazar"
+date: "Febrero 2026"
+output:
+  html_document:
+    code_folding: show
+    theme: readable
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+# librerias
+suppressPackageStartupMessages({
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(tidyverse)
+library(readxl)
+library(knitr)
+library(scales)
+library(kableExtra)
+})
+```
+
+#### 1) Analice la situación del mercado del café en Francia, por simplicidad supongamos lo siguiente:
+
+
+Consideraremos cada cafetería como una empresa particular, impidiendo que alguna tenga algún poder de mercado y todas poseen la siguiente estructura de costos:
+
+##### Estructura de costos por cafetería
+
+CT = 1/2 * Q^2 + Q + 5,000
+
+
+
+##### Costos fijos
+
+CF = 5,000
+
+##### Costos variables
+
+CV = 0.5Q^2 + Q
+
+##### Costos fijos medios
+
+CFmed = 5,000 / Q
+
+##### Costos variables medios
+
+CVmed = (0.5Q^2 + Q) / Q
+
+##### Costos totales medios
+
+CTmed = (5000/Q) + (.5Q^2 + Q/Q) = .5Q + 1+ (5000/Q)
+
+
+##### Costo marginal
+
+Cmrg = Q + 1
+
+
+#### 2) Considerando la información anterior, cuál sería el precio mínimo al que estarían dispuestas las cafeterías a ofrecer el café 
+
+Para esto, calculamos el punto de cierre, el cual consta de de igualar el costo marginal al mínimo costo variable medio. 
+
+Cmrg = CVMed
+
+Q + 1 = 0.5 * Q + 1
+
+Q = 0
+
+
+```{r}
+# punto de cierre cuando Q=0
+q<-0
+# costo variable medio
+cvm<-0.5*q+1
+print(cvm)
+```
+En un mercado de competencia perfecta, el precio de cierre es igual al costo variable medio y al costo marginal, lo cual demostramos igualando las funciones y obteniendo el mismo valor en ambas para el precio.
+```{r}
+q<-0
+p<- q + 1
+cmrg <- q + 1
+print(p)
+```
+
+Esta cifra significa el límite a partir el cual una cafetería debería seguir en el mercado. Este precio mínimo garantiza cubrir, al menos, el promedio de los costos variables o costos de producción. 
+
+Para demostrar esto, tenemos que:
+
+Precio de cierre = min(CVMed) = Cmrg 
+
+
+
+#### 3) Si el precio de mercado fuera de 500 por taza de café, determine las unidades que debería producir cada cafetería para maximizar su beneficio. Adicionalmente, determine los ingresos totales, costos totales y beneficios para ese nivel de producción para cada cafetería.
+
+Maximización
+
+##### Precio = 500
+```{r}
+p<-500
+```
+
+Para hallar las cantidades óptimas, igualamos costo marginal a precio 
+
+500 = Q + 1
+
+Q* = 499
+
+
+##### Cantidades óptimas
+```{r}
+q<-499
+```
+
+Ahora, teniendo el precio (P) y las cantidades óptimas (Q*), procedemos a calcular los ingresos totales (IT), que son el resultado del producto entre el precio y la cantidad. Así
+
+IT = P * Q
+
+##### Ingresos totales
+```{r}
+it<-p*q
+print(it)
+```
+Ahora, reemplazamos las cantidades óptimas en la función de costos totales, para obtener el valor especpífico.
+
+CT = 0.5 (499)^2 + 499 + 5,000
+
+##### Costos totales
+```{r}
+ct<-0.5*q^2+q+5000
+print(ct)
+```
+Para obtener el beneficio, restamos los costos totales (CT) del ingreso total (IT), así:
+
+
+π = IT - CT
+
+
+##### Beneficio
+```{r}
+beneficio<-it-ct
+print(beneficio)
+```
+#### 4) Construya la oferta individual de cada empresa y suponiendo que hay un total de 5000 cafeterías en Francia, presente la oferta del mercado de café.
+
+Para costruir la función de oferta, asumimos un mercado perfecto, en el cual igualamos la funcion del precio a el precio minimo que garantiza cubrir los costos variables medios, en este mercado. Asi,
+
+P = CVmed = 1 
+P - 1 = 0
+
+Dado lo anterior, donde cada cafeteria tiene una funcion de precio de P - 1, nos queda multiplicar esta función por el número de cafeterías. 
+
+(P - 1)*5000
+
+La operación del lo anterior, nos da la función de la oferta de las 5,000 cafeterías
+
+Qs = 5000*P - 5000
+
+
+#### 5) 	Adicionalmente, suponga que la demanda del mercado del café en Francia es la siguiente:
+
+Qd=3995000-3000*P
+
+
+Determine el equilibrio en este mercado y grafíquelo.
+
+
+Equilibrio de mercado
+
+Qd = Qs
+
+
+
+3995000 - (3000 * P) = (5000 * P) - 5000
+8000 * P = 4000000
+P = 500
+
+Dado el precio encontrado en la funcion anterior, logramos encontrar la cantidad del mercado. 
+
+Qd = 3995000 - (3000 * 500)
+Qd = 2495000
+
+```{r}
+qd<-3995000-3000*p
+
+
+print(qd)
+
+```
+
+Lo anterior muestra las contidades demandadas cuando el precio es 0.
+
+##### Gráfico
+```{r}
+Qd<-seq(from = 0, to = 3995000, by = 5)
+p_d<-(3995000-Qd)/3000
+max(p_d)
+```
+Lo anterior muestra el precio, cuando la cantidad demandada es 0.
+
+
+---
+
+##### Oferta del mercado
+
+Suponemos un mercado perfectamente competitivo, donde cada cafetería ofrece a partir del precio mínimo que cubre sus costos variables medios. En este caso, el costo variable medio es constante e igual a 1, por lo que la función de oferta individual es:
+
+\[
+P = 1
+\]
+
+Dado que existen 5,000 cafeterías en Francia, la oferta del mercado se obtiene agregando horizontalmente las ofertas individuales:
+
+\[
+Q_s = 5000P - 5000
+\]
+
+---
+
+##### Demanda del mercado
+
+La demanda del mercado de café en Francia está dada por la siguiente función:
+
+\[
+Q_d = 3,995,000 - 3,000P
+\]
+
+---
+
+##### Equilibrio de mercado
+
+El equilibrio se determina igualando la cantidad demandada a la cantidad ofrecida:
+
+\[
+3,995,000 - 3,000P = 5,000P - 5,000
+\]
+
+Resolviendo para el precio:
+
+\[
+8,000P = 4,000,000 \Rightarrow P^* = 500
+\]
+
+Sustituyendo el precio de equilibrio en la función de demanda:
+
+\[
+Q^* = 3,995,000 - 3,000(500) = 2,495,000
+\]
+
+Por lo tanto, el equilibrio de mercado se alcanza con un precio de **500** y una cantidad de **2,495,000** unidades.
+
+---
+
+##### Gráfica del equilibrio del mercado
+
+
+```{r}
+
+# Rango de cantidades
+q <- seq(from = 0, to = 4000000, by = 1000)
+
+# Demanda inversa
+p_d <- (3995000 - q) / 3000
+
+# Oferta inversa del mercado
+p_s <- (q + 5000) / 5000
+```
+
+```{r}
+df <- data.frame(
+  Q = rep(q, 2),
+  P = c(p_d, p_s),
+  Curva = rep(c("Demanda", "Oferta"), each = length(q))
+)
+```
+
+
+```{r}
+ggplot(df, aes(x = Q, y = P, color = Curva)) +
+  geom_line(linewidth = 1) +
+  
+  # Punto de equilibrio
+  geom_point(aes(x = 2495000, y = 500),
+             color = "black", size = 3) +
+  
+  # Líneas del equilibrio
+  geom_vline(xintercept = 2495000, linetype = "dashed") +
+  geom_hline(yintercept = 500, linetype = "dashed") +
+  
+  scale_x_continuous(labels = comma) +
+  labs(
+    title = "Equilibrio del mercado de café en Francia",
+    x = "Cantidad (Q)",
+    y = "Precio (P)",
+    color = "Curva"
+  ) +
+  theme_minimal()
+```
+
+
+
+#### 	6) Analice la situación de monopolista de la empresa Nescafe en la explotación de la producción de las cápsulas.  
+
+Para ello, supongamos, de forma simplificada, que la demanda de cápsulas que tenia prevista la empresa para este año es: 
+
+P=10-1/2 Q 
+
+Siendo: 
+
+Q: el número de paquetes de cápsulas producidas por minuto de funcionamiento de la planta de la empresa (cada paquete es un pack que contiene dos bloques de diez cápsulas). 
+
+P: el precio en € del paquete de cápsulas.
+
+Y que, por otra parte, los costes de producción de las cápsulas por parte de la empresa Nescafe se ajustan a la función: 
+
+CT=1/2 Q^2+Q+4
+
+
+Siendo Q el número de paquetes de cápsulas producido por minuto de funcionamiento de la planta de la empresa. 
+
+¿Cuál es su situación de equilibrio (precio y cantidad)? Dibuje gráficamente la solución obtenida. 
+
+
+Dado a que tenemos el precio, buscamos la función de inversa en términos de Q, para poder multiplicar estos factores y obtener el ingreso total (IT=P*Q), para luego derivarlo y obtener el ingreso marginal. 
+
+Así,
+
+IT = [10-0.5*Q] x [(10-P)/0.5] 
+
+δIT = Imrg = 10 - Q
+
+
+Ahora, para obtener el precio del monopolista, igualamos el ingreso marginal al costo marginal, en aras a buscar el punto de maximización. 
+
+δCT = Cmrg
+
+CT=1/2 Q^2+Q+4
+
+δCT = Cmrg = Q + 1
+
+Igualamos:
+
+Imrg = Cmrg
+
+10 - Q = Q + 1
+
+Q = 4.5
+
+```{r}
+# cantidad monopolio
+q_monopolio<-4.5
+print(q_monopolio)
+```
+
+Reemplazamos las cantidades óptimas en la función del precio para hallar el precio del monopolista:
+
+P = 10 - 0.5 * (4.5)
+
+```{r}
+# precio monopolista
+p_monopolio<-10-0.5*q_monopolio
+print(p_monopolio)
+```
+##### Ingreso total del monopolista
+```{r}
+# ingreso total del monopolio
+it_monopolio<-p_monopolio*q_monopolio
+print(it_monopolio)
+```
+##### Beneficio
+
+Calculamos el costo total del monopolio
+```{r}
+# costo total del monopolio
+ct_monopolio<-0.5*q_monopolio^2+q_monopolio+4
+print(ct_monopolio)
+```
+```{r}
+# beneficio del monopolio
+beneficio_monopolio<-it_monopolio-ct_monopolio
+print(beneficio_monopolio)
+```
+
+
+
+```{r}
+# Rango de cantidades
+q <- seq(0, 12, by = 0.1)
+
+# Curvas económicas
+p_demanda <- 10 - 0.5 * q
+p_img <- 10 - q
+p_cmg <- q + 1
+
+# Base de datos
+df_monopolio <- data.frame(
+  Q = rep(q, 3),
+  P = c(p_demanda, p_img, p_cmg),
+  Curva = rep(c("Demanda", "Ingreso marginal", "Costo marginal"),
+              each = length(q))
+)
+```
+
+```{r}
+ggplot(df_monopolio, aes(x = Q, y = P, color = Curva)) +
+  geom_line(linewidth = 1) +
+  
+  # Punto óptimo del monopolista
+  geom_point(aes(x = q_monopolio, y = p_monopolio),
+             color = "black", size = 3) +
+  
+  # Líneas guía
+  geom_vline(xintercept = q_monopolio, linetype = "dashed") +
+  geom_hline(yintercept = p_monopolio, linetype = "dashed") +
+  
+  labs(
+    title = "Equilibrio del monopolista",
+    subtitle = "IMg = CMg determina la cantidad óptima",
+    x = "Cantidad de paquetes (Q)",
+    y = "Precio / Costo (€)", 
+    caption = "Intercepto en el eje Y de la curva de Cmrg = 1.",
+    color = "Curva"
+  ) +
+  theme_minimal()
+```
+
+
+
+
+#### 7) ¿Cuál es la fuente de este monopolio? ¿Qué otras causas de monopolio o factores que dan lugar a un monopolio existen? 
+
+
+Las fuentes de poder del monopolio es: cuanto menos elástica es la curva de demanda de una empresa, más poder de mercado tiene. Algunos factores que determinan la elasticidad de la demanda de una empresa son:
+
+a) Elasticidad de la demanda del mercado 
+b) El número de empresas que hay en el mercado
+c) La interacción entre empresas y, en este caso de Nescafé, la patente que les protege su propiedad intelectual de innovación tecnológica.
+
+Así, este monopolio surge como consecuencia directa de barreras legales a la entrada, específicamente las patentes y los derechos de propiedad industrial. Estos mecanismos otorgan a la empresa exclusividad sobre la tecnología y el diseño de las cafeteras de dosis individuales, lo que impide que otras firmas produzcan y comercialicen tanto cápsulas compatibles como piezas de recambio. Como resultado, la empresa se convierte en el único oferente de las cápsulas necesarias para el funcionamiento del bien principal, explotando su posición. La ausencia de competencia efectiva le confiere un elevado poder de mercado, permitiéndole fijar precios por encima del nivel competitivo y con un amplio margen de discrecionalidad.
+
+#### 8) Aun en el caso de que Nescafe decidiera demandar a Arcilla, es consciente de que este año va a tener que repartirse el mercado con ella, a la espera de lo que decida el juez. Por ello, tendrá́ que plantearse sus posibles estrategias con respecto a Arcilla ante la previsible situación de duopolio, analizando los distintos escenarios posibles y las diferentes alternativas a seguir. Así́, ha decidido revisar los beneficios previstos teniendo en cuenta la irrupción de Arcilla en el mercado. 
+
+##### Duopolio: modelo de Cournot
+
+Q = Qn + Qa
+
+Qn = Nescafé
+
+
+
+Qa = Arcilla
+
+Hallamos la inversa del precio, es decir Q = 20 - 2 * P
+
+Así, quedaría que P = 10 - 0.5 (Qn + Qa)
+
+
+P = 10 - 0.5 * Qn - 0.5 * Qa
+
+Teniendo el precio, procedemos a calcular la función del ingreso total:
+
+ITn = P * Qn
+
+ITn = (10 - 0.5 * Qn - 0.5 * Qa) * Qn
+
+ITn = 10 * Qn - 0.5 Qn^2 - 0.5 * Qn * Qa
+
+Beneficio de Nescafé (Bn) 
+
+
+CTn = (0.5 * Qn^2 + Qn + 4)
+
+B_n = 10 * Qn - 0.5 Qn^2 - 0.5 * Qn * Qa - (0.5 * Qn^2 + Qn + 4))
+
+B_n = -Qn^2 + 9 * Qn - 0.5 * Qn * Qa - 4
+
+Hallamos la derivada de la función del beneficio de Nescafe, para encontrar el ingreso marginal  
+
+δB_n = Imrg_n = -2 * Qn + 9 - 0.5 * Qa
+Imrg_n = Qn = 4.5 - 0.25 * Qa
+
+
+Dado que en Cournot los beneficios, cantidades y precios son idénticos en Cournot por simetría, podemos asumir lo siguiente:
+
+Qa = 4.5 - 0.25 * Qn
+
+Con la función de Imrg_n podemos encontrar el valor de la cantidad de este mercado bajo de teoría de Cournot y las cantidades individuales, pero simétricas de Nescafe y Arcilla
+
+Qn = 4.5 - 0.25 * Qa
+Qn = 4.5 - 0.25 * (4.5 - 1.125 + 0.25 * Qn)
+Qn = 3.6
+
+Qa = 3.6
+
+Q = Qn + Qa
+```{r}
+# cantidades función de mejor respuesta de Nescafé
+Qn <- 3.6
+# cantidades función de mejor respuesta de Arcilla
+Qa <- 3.6
+```
+```{r}
+# Cantidades totales del duopolio Cournot
+Q_cournot <- Qn + Qa
+print(Q_cournot)
+```
+
+
+Habiendo ya encontrado la suma de las dos cantidades, ya podemos calcular el precio bajo el modelo de Cournot y luego con eso los ingresos total y costos total para encontrar los benficios.
+
+P_cournot = 10 - 0.5 * Q_cournot
+
+
+```{r}
+## precio Cournot
+P_cournot <- 10 - 0.5 * Q_cournot
+print(P_cournot)
+```
+
+El cálculo del precio anterior, nos permite multiplicar por las cantidades y obtener los ingresos totales:
+
+```{r}
+# ingreso total cournot
+IT_n <- P_cournot * Qn
+print(IT_n)
+```
+
+A su turno, reemplazamos las cantidades obtenidas en la función de costos totales:
+
+```{r}
+# costo total cournot
+CTn <- (0.5 * Qn^2 + Qn + 4)
+print(CTn)
+```
+Para así, poder restar de los ingresos totales los costos totales de la producción, obenetiendo con esto los beneficios:
+
+```{r}
+# beneficio cournot
+Bn <- IT_n - CTn
+print(Bn)
+```
+
+Todos los cálculos anteriores (ingresos y costos totales), así como el beneficio (8.96), aplica, como se dijo anteriormente, para ambas empresas debido a la simetría del modelo de Cournot en tanto establece que ambos participantes del duopolio deciden su oferta al mismo tiempo considerando la función de mejor respuesta de su contraparte.
+
+##### Gráfico duopolio Cournot
+
+La función gráfica de la acción de este duopolio la obtenemos al igualar la FMR de alguno de las emoresas a 0, lo cual nos que las cantidades (Q). 
+
+Así, cuando Qn = 0
+
+Qn = 4.5 - 0.25 * Qa = 0
+
+Cuyo resultado es Qa = 18
+
+Ahora, cuando Qa = 0, entonces Qn = 4.5
+
+Por simetría, tendríamos Qa = 0, entonces Qn = 18, y cuando Qn = 0, Qa = 4.5
+
+Obtenemos el precio cuando las cantidades demandadas son = 0
+```{r}
+# gráfico nescafé: cuando Qa = 0
+precio_Qn<-4.5-0.25*0
+print(precio_Qn)
+```
+
+Ahora, igualando la función de mejor respuesta a 0, obtenemos las cantidades demandadas cuando el precio es 0
+
+```{r}
+# ahora cuando FMR de nescafé es = 0
+fmr_a<-(-4.5)/-0.25
+print(fmr_a)
+```
+```{r}
+# punto de intersección
+eq_cournot_n<-3.6
+eq_cournot_a<-3.6
+```
+
+
+
+```{r}
+### gráfico equilibrio de cournot
+data.frame(q=c(0:20))%>%
+  mutate(p=4.5-0.25*q)%>%
+  ggplot()+
+  geom_line(aes(x=p,y=q),show.legend = F,color="red2",linewidth=.8)+
+  geom_line(aes(x=q,y=p),show.legend = F,color="blue3",linewidth=.8)+
+  theme_bw()+
+  labs(title="Equilibrio de Cournot",
+       x="Demanda de Arcilla",
+       y="Demanda de Nescafé",
+       caption="La coordenada de intersección de las curvas de demanda es la solución de Cournot")+
+   geom_vline(xintercept = eq_cournot_a,linetype="dashed")+
+  geom_hline(yintercept = eq_cournot_n,linetype="dashed")+
+  geom_point(aes(x=eq_cournot_a,y=eq_cournot_n),size=3.5)
+```
+
+#### 9) Partiendo de las mismas funciones, ¿cuáles serían los beneficios que obtendrían ambas empresas en caso de resolver el duopolio siguiendo las hipótesis de Stackelberg, si la empresa Nescafe actúa como empresa líder? ¿Le interesa a Nescafe adoptar la posición de líder y mover primero? 
+
+
+
+P = 10 - 0.5 (Qn + Qa)
+P = 10 - 0.5 * Qn - 0.5 * Qa
+
+Nescafe lider
+ITn = P * Qn
+
+ITn = (10 - 0.5 * Qn - 0.5 * Qa) * Qn
+
+ITn = 10 * Qn - 0.5 Qn^2 - 0.5 * Qn * Qa
+
+CTn = (0.5 * Qn^2 + Qn + 4)
+
+B_n = 10 * Qn - 0.5 Qn^2 - 0.5 * Qn * Qa - (0.5 * Qn^2 + Qn + 4))
+
+B_n = -Qn^2 + 9 * Qn - 0.5 * Qn * Qa - 4
+
+δB_n = Imrg_n = -2 * Qn + 9 - 0.5 * Qa
+Imrg_n = Qn = 4.5 - 0.25 * Qa
+
+
+Qa = 4.5 - 0.25 * Qn
+Q = Qn + Qa 
+Q = Qn + (4.5 - 0.25 * Qn)
+Q = 0.75 * Qn + 4.5
+
+dada la funcion de q cuando nescafe es lider, encontrar la funcion de precio en este mercado 
+
+P = 10 - 0.5Q
+P = 10 - 0.5* (0.75 * Qn + 4.5)
+P = 7.75 - 0.375 * Qn
+
+IT_n = P * Qn
+IT_n = (7.75 - 0.375 * Qn) * Qn
+CTn = (0.5 * Qn^2 + Qn + 4)
+
+beneficio_n_s = ((7.75 - 0.375 * Qn) * Qn) - (0.5 * Qn^2 + Qn + 4)
+beneficio_n_s = 6.75 * Qn - 0.875 * Qn^2 - 4
+
+δbeneficio_n_s = 6.75 - 1.75 * Qn = 0
+
+Con esto encontramos la cantidad de Nescafe
+
+Qn = 3.857143
+
+Usamos la Qn encontrada para encontrar Qa
+Qa = 4.5 - 0.25 * Qn
+Qa = 4.5 - 0.25 * 3.857143 = 3.535714
+Q = Qa + Qn
+Q = 3.535714 + 3.857143 = 7.392857
+
+Teniendo la cantidad del mercado bajo esta teoría de Stackleberg encontramos el precio en este mercado. 
+
+P = 10 - 0.5Q
+P = 10 - 0.5 * (7.392857) = 6.303572
+
+En lo anterior hemos encontrado la cantidad de Nescafe y Arcilla en este mercado. Ya que Nescafe es el lider en este mercado encontraremos su máximo beneficio primero al encontrar su ingreso total y restándole su costo total.
+
+IT_n = P * Qn
+IT_n = 6.303572 * 3.857143 = 24.3137786
+
+CTn = (0.5 * Qn^2 + Qn + 4)
+CTn = (0.5 * 3.857143^2 + 3.857143 + 4) = 15.295919
+
+beneficio_n_s = IT_n - CTn
+beneficio_n_s = 9.0178
+
+Ahora, encontramos el máximo beneficio del seguidor, Arcilla. 
+IT_a = P * Qa
+IT_a = 6.303572 * 3.535714 = 22.287373
+
+CTa = (0.5 * Qa^2 + Qa + 4)
+CTa = (0.5 * 3.535714^2 + 3.535714 + 4) = 13.786351
+
+beneficio_a_s = IT_a - CTa
+beneficio_a_s = 22.287373 - 13.786351 = 8.501022
+
+Nescafé sí preferiría ser el líder bajo el modelo de Stackelberg. Esto se debe a que, cuando actúa como líder, obtiene un beneficio de𝜋n = 9.02, el cual es superior al beneficio que obtiene bajo el modelo de Cournot, donde su ganancia es 𝜋n = 8.96. Al anticipar la reacción de su competidor y elegir primero su nivel de producción, Nescafé logra una ventaja estratégica que se traduce en mayores beneficios. Por lo tanto, dado que el liderazgo en Stackelberg le permite alcanzar una ganancia más alta que en Cournot, Nescafé tiene incentivos claros para asumir el rol de líder.
+
+
+#### 10) ¿Cuáles serían sus beneficios en caso de acuerdo y maximización conjunta de los beneficios? ¿Qué inconvenientes legales tendría llevar a cabo este acuerdo? ¿Sería viable desde el punto de vista económico? ¿Saldrían beneficiadas ambas empresas a la vez? 
+
+
+Las empresas actuan como un monopolio (cartelizan) y luego se reparten los beneficios.
+
+𝜋cartel = 𝜋nescafe + 𝜋arcilla
+
+CT_cartel = CTa + CTn
+CT_cartel = (0.5 * Q^2 + Q + 4)
+Q_cartel/2 = Qn + Qa
+
+CT_cartel = [0.5 * (Qn/2)^2 + (Qn/2) + 4] + [0.5 * (Qa/2)^2 + (Qa/2) + 4]
+CT_cartel = 0.25 * (Q_cartel)^2 + Q_cartel + 8
+
+Encontrar IT del cartel
+P_cartel= 10 - 0.5Q_cartel
+IT_cartel = P * Q_cartel
+IT_cartel= (10 - 0.5Q_cartel) * Q_cartel = 10 * Q_cartel - 0.5 * Q_cartel^2
+IT_cartel = 10 * Q_cartel - 0.5 * Q_cartel^2
+
+Encontrar CT del cartel
+CT_cartel = 0.25 * (Q_cartel)^2 + Q_cartel + 8
+
+Encontrar el maximo beneficio del cartel
+𝜋cartel = IT_cartel - CT_cartel
+𝜋cartel = (10 * Q_cartel - 0.5 * Q_cartel^2
+) - (0.25 * (Q_cartel)^2 + Q_cartel + 8)
+𝜋cartel = (-0.75 * Q_cartel^2 + 9 * Q_cartel - 8)
+
+Derivamos el máximo benefico del cartel para encontrar las cantidades totales y de cada empresa.
+
+δ𝜋cartel = Imrg_cartel = (-1.5 * Q_cartel + 9)
+
+El ingreso marginal del cartel es igualado a 0 para encontrar las cantidades. 
+
+Imrg_cartel = (-1.5 * Q_cartel + 9) = 0
+Q_cartel = 6
+Q_cartel/2 = 6/2 = Qn = Qa
+Qn = Q_cartel/2 = 6/2 = 3
+Qa = Q_cartel/2 = 6/2 = 3
+
+Usando las cantidad del cartel, encontramos el precio
+P_cartel = 10 - 0.5Q_cartel
+P_cartel = 10 - 0.5 * 6 = 7
+P_cartel = 7
+
+Sabiendo el precio en un mercado de cartel, encontramos el el IT simétricos para Arcilla y Nescafe 
+
+IT_n = P_cartel_ * Qn
+IT_n = 7 * 3 = 21
+
+IT_a = P_cartel_ * Qa
+IT_a = 7 * 3 = 21
+
+Costos total
+CTn = (0.5 * Qn^2 + Qn + 4)
+CTn = (0.5 * 3^2 + 3 + 4) = 11.5
+
+CTa = (0.5 * Qa^2 + Qn + 4)
+CTa = (0.5 * 3^2 + 3 + 4) = 11.5
+
+Maximos beneficios
+𝜋nescafe = IT_n - CTn
+𝜋nescafe = 21 - 11.5 = 9.5
+
+𝜋arcilla = IT_a - CTa
+𝜋arcilla = 21 - 11.5 = 9.5
+
+𝜋cartel = 𝜋nescafe +𝜋arcilla
+𝜋cartel = 9.5 + 9.5 = 19
+
+En caso de que Nescafé y su competidor alcanzaran un acuerdo de colusión y optaran por la maximización conjunta de los beneficios, ambas empresas obtendrían beneficios de 𝜋𝐴=𝜋𝑁= 9.5, resultado que coincide con el equilibrio de monopolio y es superior a los beneficios obtenidos bajo otros modelos de competencia, como Stackelberg (𝜋𝑁=9.02) o Cournot (𝜋𝑁=8.96). Sin embargo, llevar a cabo este acuerdo presenta importantes inconvenientes legales, ya que sería ilegal bajo las leyes antimonopolio, considerado colusión, sancionable con multas y con posibles consecuencias penales. Desde el punto de vista económico, aunque el acuerdo genera mayores beneficios conjuntos, no es viable estratégicamente, ya que no maximiza de forma estable el beneficio conjunto debido a los incentivos individuales a desviarse del acuerdo, lo que da lugar a un dilema del prisionero. Por lo tanto, si bien ambas empresas podrían beneficiarse simultáneamente en términos de ganancias, el acuerdo resulta legalmente inviable y económicamente inestable.
+
+
+```{r}
+resultados <- data.frame(
+  Teoria = c(
+    "Precio (P)",
+    "Cantidad Total (Q)",
+    "Cantidad de Nescafe (Qn)",
+    "Cantidad de Arcilla (Qa)",
+    "Beneficio de Nescafe (πn)",
+    "Beneficio de Arcilla (πa)"
+  ),
+  Cournot = c(6.4, 7.2, 3.6, 3.6, 8.96, 8.96),
+  Stackelberg = c(6.303571, 7.392857, 3.857143, 3.535714, 9.017857, 8.501022),
+  Cartel = c(7, 6, 3, 3, 9.5, 9.5)
+)
+
+# Redondear a 2 decimales
+resultados[, -1] <- round(resultados[, -1], 2)
+
+resultados %>%
+  kbl(
+    caption = "Comparacion de modelos: Cournot, Stackelberg y cartelización",
+    align = "lccc",
+    format = "html",
+    digits = 2
+  ) %>%
+  kable_styling(
+    full_width = FALSE,
+    bootstrap_options = c("striped", "hover", "condensed")
+  )
+```
+
+
+
+La tabla anterior presenta, de manera comparada, los modelos para el estudio del monopolio y el duopolio. Con base en los resultados, podemos inferir que el modelo monopolista que mayores beneficios genera, es el cartel. Una de las características de este es que el su precio está por encima de los precios del duopolio, es decir, mayores al punto de maximización donde se intersectan costo marginal e ingreso marginal. Lo anterior, también sucede porque bajo los supuestos del cartel, el productor es fijador de precio, no precio-aceptante.
+
+Ahora, suponiendo eventuales repercusiones legales contra la cartelización que impieran su establecimiento, el modelo más conveniente para Nescafé, al ser líder, sería el de Stackelberg. A su turno, al Arcilla adptar el rol de empresa seguidora, le beneficiaría más optar por el modelo de Cournot en tanto sus ganancias serían, por simetría, idénticas.
+
+#### 11) Adicionalmente una firma internacional realiza un estudio de mercado para este producto y encuentra que las funciones representativas de oferta y demanda serían las siguientes: 
+
+Qs = 5000 + 22 * P
+Qd = 700000 - 38 * P + 20 * Pc - 40 * Pcr + 10 * Pt + 15 * I
+
+Donde: 
+
+
+
+Pc es el precio del café molido y toma un valor de 20
+
+
+
+Pcr es el precio de la crema para café y toma un valor de 12
+
+
+
+Pt es el precio del té y toma un valor de 15
+
+
+
+I es la renta de los consumidores y toma un valor de 1000
+
+
+
+Encuentre el equilibrio para este mercado.
+
+Usando los precios dados en la funcion de la cantidad demandada encontramos la cantidad demandada
+
+Qd = 700000 - 38 * P + 20 * Pc - 40 * Pcr + 10 * Pt + 15 * I
+
+
+Qd = 700000 - 38 * P + 20 * (20) - 40 * (12) + 10 * (15) + 15 * (1000)
+
+
+Qd = 715070 - 38 * P
+
+
+
+Para encontrar el equilibrio para este mercado igualamos la funcion de la cantidad demandada con la funcion de la cantidad ofrecida. Igualando las funciones encontramos el precio de equilibrio en este mercado.
+
+Qd = Qs
+
+
+
+715070 - 38 * P = 5000 + 22 * P
+
+
+
+P_equlibrio = 11834.5
+
+
+
+Dado el precio de equilibrio, encontramos la cantidad de equilibrio de este mercado
+
+
+
+
+Qs = 5000 + 22 * P
+
+
+
+Qs = 5000 + 22 * (11834.5) = 265359
+
+
+
+Q_equilibrio = 265359
+
+
+
+#### 12) Considerando la información del numeral 11, encuentre la elasticidad precio de la demanda en el equilibrio e interprétela. 
+
+
+
+ϵ(Qd) = -38 * P
+
+
+
+ϵ(Qd) = δ-38 * P * (P/Qd)
+
+
+
+ϵ(Qd) = (-38 * (11834.5/265359))
+
+
+
+ϵ(Qd) = (-1.695)
+
+
+
+Ante un aumento del 1% en el precio de la demanda, se reduce la cantidad demanda por el 1.695% mostrando ser elástica dado a que su valor en términos absolutos es mayor a 1.
+
+
+
+#### 13)	Considerando la información del numeral 11, encuentre la elasticidad precio de la oferta en el equilibrio e interprétela.
+
+
+
+ϵ(Qs) = 5000 + 22 * P
+
+
+
+
+ϵ(Qs) = (δ(22 * P) + 5000) * (P/Qd) 
+
+
+
+
+ϵ(Qs) = (22 * (11834.5/265359)) = 0.981157
+
+
+
+
+ϵ(Qs) = 0.981157
+
+
+
+
+Ante el aumento del 1% en el precio de la oferta, la cantidad demandada aumenta por un 0.9811% mostrando ser inelástica dado a que su valor en términos absolutos es menor a 1. 
+
+
+
+
+#### 14)	Considerando la información del numeral 11, encuentre la elasticidad renta de la demanda en el equilibrio e interprétela. 
+
+
+
+ϵ(I) = 15 * I 
+
+
+
+ϵ(I) = δ15I * (I/Qd)
+
+
+
+ϵ(I) = (15 * (1000/265359)) = 0.056527
+
+
+
+ϵ(I) = 0.056527
+
+
+
+
+Ante el aumento del 1% en la renta, la cantidad demandada aumenta un .0565%, mostrando ser un bien normal como su elasticidad es mayor al 0 (lo cual se clasifica como un bien de lujo) pero inferior al 1 (lo cual se clasifica como un bien inferior). 
+
+
+
+
+#### 15)	Considerando la información del numeral 11, encuentre la elasticidad precio cruzada de la demanda entre las capsulas y el café molido en el equilibrio e interprétela. 
+
+ϵ(Pc) = 20 * Pc
+
+
+
+ϵ(Pc) = δ20 * Pc * (Pc/Qd ) 
+
+
+
+ϵ(Pc) = (20 * (20/265359)) = 0.001507
+
+
+
+ϵ(Pc) = 0.001507
+
+Ante el aumento del 1% en el precio del café molido, la cantidad demandada aumenta por un 0.001507% mostrando ser un bien sustituto dado a que su valor de la elasticidad es mayor a 0 y positiva.
+
+
+
+
+#### 16)	Considerando la información del numeral 11, encuentre la elasticidad precio cruzada de la demanda entre las cápsulas y la crema para café en el equilibrio e interprétela. 
+
+
+
+
+ϵ(Pcr) = -40 * Pcr
+
+
+
+ϵ(Pcr) =  δ((-40 * Pcr) * (Pcr/Qd)) 
+
+
+
+ϵ(Pcr) = (-40) * (12/265359)) = (-0.0018)
+
+
+
+ϵ(Pcr) = (-0.0018)
+
+
+
+
+Ante el aumento del 1% en el precio de la crema para café, la cantidad demandada de café disminuye por un 0.0018%. Esto muestra que la crema para el café es un bien complementario al café, dado que su precio tiene una relación inversa con la cantidad demandada del café.
+
+
+
+#### 17)	Considerando la información del numeral 11, encuentre la elasticidad precio cruzada de la demanda entre las capsulas y el té en el equilibrio e interprétela. 
+
+
+ϵ(Pt) = 10 * Pt
+
+
+
+ϵ(Pt) =  δ10 * Pt * (Pt/Qd)
+
+
+
+ϵ(Pt) = (10*(15/265359))
+
+
+
+ϵ(Pt) = 0.000565
+
+
+
+Ante un aumento del 1% en el precio del té, se ve un aumento de 0.000565% de la cantidad demandada del café. Esto muestra que el té es un bien sustituto al café, dado a que el valor de la elástica cruzada es mayor a 0.
